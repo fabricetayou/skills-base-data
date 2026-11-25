@@ -25,7 +25,7 @@ Tout montant mensuel ou par projet ci-dessous est une **estimation d'ordre de gr
 
 ### EF-1 — Base de connaissances modulaire
 
-Hors périmètre Pollinations : le dépôt GitHub public, le catalogue `modules/_index` et la chaîne `studies → notions → pollinations` vivent sur GitHub (hébergement et versionnage). Pollinations n'est pas mobilisé pour cette exigence ; il intervient à partir de EF-2.
+Hors périmètre Pollinations : le dépôt GitHub public, le catalogue `modules/_index` et la chaîne publiée `notions → pollinations` (les besoins bruts vivent en captures au dépôt privé des entrées brutes) vivent sur GitHub (hébergement et versionnage). Pollinations n'est pas mobilisé pour cette exigence ; il intervient à partir de EF-2.
 
 ### EF-2 — Agent applicatif
 
@@ -41,10 +41,10 @@ Hors périmètre Pollinations : le dépôt GitHub public, le catalogue `modules/
 
 ### EF-4 — Agent Fabel (Pollinations)
 
-- Fabel est un agent Pollinations natif : `systemPrompt` (v1.1, commandes littérales) + `baseModel` + `mcpServers`.
+- Fabel est un agent Pollinations natif : `systemPrompt` (v1.4 — lecture brute sans clé, création des captures par commandes littérales) + `baseModel` + `mcpServers`.
 - **Pollinations-MCP** (officiel) : génération texte/image des livrables, plus `listModels` (tarifs à jour pour les devis) et `getBalance`/`getUsage` (suivi du budget Pollen) — outils vérifiés.
-- **Computer-MCP** : exécution des commandes GitHub littérales (lecture du catalogue, écriture des studies) quand aucun outil shell natif n'est disponible ; deux candidats vérifiés (Agent360, macOS local ; Perplexity, cloud) — **choix final à préciser**.
-- Écriture restreinte à `modules/studies/` (contrainte du standard).
+- **Computer-MCP** : exécution des commandes GitHub littérales (lecture du catalogue, création des captures) quand aucun outil shell natif n'est disponible ; deux candidats vérifiés (Agent360, macOS local ; Perplexity, cloud) — **choix final à préciser**.
+- Écriture restreinte aux captures du dépôt des entrées brutes (contrainte du standard) ; le dépôt de connaissances est lecture seule.
 
 ### EF-5 — Cas d'usage « livre avec illustrations »
 
@@ -90,4 +90,4 @@ Base vérifiée : 1 Pollen = 1 $ ; image Flux gratuite et illimitée ; paliers S
 - Tarifs exacts par modèle : à relever en direct via `listModels` avant chaque production (le pricing est une donnée vivante).
 - Montants des recharges Spore/Seed/Flower/Nectar : guide des paliers (issue #5913) non consulté en détail — **estimations ci-dessus à confirmer**.
 - Choix du Computer-MCP retenu (Agent360 macOS local vs Perplexity cloud) : à trancher selon les applications visées.
-- Volumes réels par type de livrable (nombre d'illustrations par livre, longueur en caractères) : à définir par les modules lors de la création du catalogue `modules/_index`.
+- Volumes réels par type de livrable (nombre d'illustrations par livre, longueur en caractères) : à définir par module — le catalogue `modules/_index` est né (il liste `tandard`), les volumes suivront les modules.

@@ -1,18 +1,18 @@
 ---
-source: modules/studies/tandard.md
+source: study tandard v1 (zai-chat / instructions projet fabricetayou, 2026-11-05) — le dossier studies est abandonné le 2026-11-25
 version-source: 1
 as-of-source: 2026-11-05
 mis-à-jour: 2026-11-25
-révision: 2026-11-25 — le régime captures remplace l'écriture directe des studies (décision FT)
+révision: 2026-11-25 — le régime captures remplace l'écriture directe des studies ; le dossier studies est abandonné (décisions FT)
 ---
 
 # Standard des besoins à mettre en œuvre — cahier des charges
 
 ## Objet et contexte
 
-Ce cahier des charges est issu du study `modules/studies/tandard.md` (v1, as-of 2026-11-05), qui constitue le **standard de référence** du projet : l'ensemble des besoins et règles à mettre en œuvre pour le système de base de connaissances modulaire hébergé dans le dépôt GitHub public `fabricetayou/skills-base-data` (branche `main`). Le système articule trois acteurs : une base de connaissances modulaire, des agents applicatifs en session utilisateur, et un agent de ronde planifié qui fait avancer la chaîne de connaissances. Toute évolution du système doit rester cohérente avec ce standard ; tout écart constaté est une lacune à combler.
+Ce cahier des charges est le **standard de référence** du projet — né du study tandard (v1, as-of 2026-11-05 ; le dossier studies est abandonné, l'original vit à l'histoire git du dépôt) : l'ensemble des besoins et règles à mettre en œuvre pour le système de base de connaissances modulaire hébergé dans le dépôt GitHub public `fabricetayou/skills-base-data` (branche `main`). Le système articule trois acteurs : une base de connaissances modulaire, des agents applicatifs en session utilisateur, et un agent de ronde planifié qui fait avancer la chaîne de connaissances. Toute évolution du système doit rester cohérente avec ce standard ; tout écart constaté est une lacune à combler.
 
-**Révision du 2026-11-25 (décision FT).** L'écriture directe des studies par les agents applicatifs cède la place au **régime captures** : un besoin non couvert se consigne en capture — un extrait privé de la conversation, un fichier par extrait — dans le dépôt privé des entrées brutes ; la capture ne bouge plus, la fusion relève du processing. Le dépôt de connaissances devient strictement lecture seule pour les agents applicatifs. La chaîne `studies → notions → pollinations` demeure celle de la ronde (tenue une fois, actuellement en pause) ; le pipeline des captures (`captures → processing → models → compiled`) en est la relève annoncée. Clauses révisées : EF-2.3, EF-2.4, EF-2.5, EF-4.3, EF-4.4, EF-5.2, C-4, C-5, CR-4.
+**Révision du 2026-11-25 (décisions FT).** L'écriture directe des studies par les agents applicatifs cède la place au **régime captures** : un besoin non couvert se consigne en capture — un extrait privé de la conversation, un fichier par extrait — dans le dépôt privé des entrées brutes ; la capture ne bouge plus, la fusion relève du processing. Le dépôt de connaissances devient strictement lecture seule pour les agents applicatifs. La première chaîne (`studies → notions → pollinations`, tenue une fois par la ronde — en pause) s'achève : le dossier `modules/studies/` est abandonné, les besoins bruts vivent en captures, et le pipeline (`captures → processing → models → compiled`) en est la relève. Clauses révisées : EF-1.3, EF-2.3, EF-2.4, EF-2.5, EF-3.1, EF-3.3, EF-3.4, C-2, C-4, C-5, CR-1, CR-3, CR-4.
 
 ## Exigences fonctionnelles
 
@@ -20,7 +20,7 @@ Ce cahier des charges est issu du study `modules/studies/tandard.md` (v1, as-of 
 
 - **EF-1.1** Un dépôt GitHub public unique (`fabricetayou/skills-base-data`, branche `main`) héberge toute la connaissance.
 - **EF-1.2** Un catalogue `modules/_index` (extensions acceptées dans l'ordre : `.md`, `.yaml`, `.yml`, `.json`) est le point d'entrée unique répertoriant les modules disponibles.
-- **EF-1.3** La chaîne de connaissances est matérialisée par trois dossiers : `modules/studies/` (besoins bruts) → `modules/notions/` (cahiers des charges) → `modules/pollinations/` (implémentation et budgets Pollinations).
+- **EF-1.3** La chaîne de connaissances publiée est matérialisée par deux dossiers : `modules/notions/` (cahiers des charges) → `modules/<plateforme>/` (ex. `modules/pollinations/` — implémentation et budgets). Les besoins bruts y entrent par les captures du dépôt privé des entrées brutes.
 - **EF-1.4** Le système est multi-plateformes : un agent tournant sur une plateforme P consulte `modules/<plateforme>/` (ex. Pollinations → `modules/pollinations/`).
 - **EF-1.5** Les agents ont une fiche dans `agents/` : description publique et prompt système.
 - **EF-1.6** La documentation de référence vit dans `WIKI.md` à la racine, référencé par `README.md`.
@@ -35,10 +35,10 @@ Ce cahier des charges est issu du study `modules/studies/tandard.md` (v1, as-of 
 
 ### EF-3 — Agent de ronde (assistant expert planifié)
 
-- **EF-3.1** Il prend les fichiers de `modules/studies/` et les étudie pour créer des fichiers dans `modules/notions/`.
+- **EF-3.1** Il prend les captures du dépôt des entrées brutes et les étudie pour créer des fichiers dans `modules/notions/`.
 - **EF-3.2** Il prend les fichiers de `modules/notions/`, les étudie et crée des fichiers dans `modules/pollinations/`.
-- **EF-3.3** Il compare les métadonnées (version, as-of) et le contenu pour refaire une étude ou une analyse quand ils ont changé.
-- **EF-3.4** Les notions sont produites avec expertise et ressources : analyse scrupuleuse du study, extension possible en plusieurs notions, fichiers organisés, structurés, instructifs, ressemblant à des cahiers des charges, avec frontmatter référençant le study source.
+- **EF-3.3** Une capture nouvelle complétant un besoin déjà couvert déclenche la re-étude de la notion et du module correspondants — les captures ne se modifient pas : le traitement fusionne, la chaîne redérive.
+- **EF-3.4** Les notions sont produites avec expertise et ressources : analyse scrupuleuse des captures, extension possible en plusieurs notions, fichiers organisés, structurés, instructifs, ressemblant à des cahiers des charges, avec frontmatter référençant les captures sources.
 - **EF-3.5** Les fichiers pollinations traduisent les potentialités et les frais autour des fonctionnalités de Pollinations : ils suivent l'organisation de la notion et proposent un budget reposant sur la qualité du travail et/ou le montant que l'utilisateur est prêt à payer, avec des estimations pour meilleure qualité, qualité moyenne et basse qualité. **Pollinations-MCP et Computer-MCP seront utilisés dans toutes les applications sur Pollinations.**
 
 ### EF-4 — Agent Fabel (plateforme Pollinations)
@@ -56,16 +56,16 @@ Ce cahier des charges est issu du study `modules/studies/tandard.md` (v1, as-of 
 ## Contraintes
 
 - **C-1 Langues** : les artifacts du dépôt sont en français ; un agent applicatif comme Fabel répond dans la langue de l'utilisateur ; le prompt système de Fabel est en anglais.
-- **C-2 Nommage** : kebab-case ; même nom de base tout au long de la chaîne (study → notion → pollinations) ; suffixe distinctif en cas de collision ; sous-dossiers aplatis.
+- **C-2 Nommage** : kebab-case ; même nom de base tout au long de la chaîne publiée (notion → pollinations) ; suffixe distinctif en cas de collision ; sous-dossiers aplatis.
 - **C-3 Intégrité** : aucune invention de faits ni de prix ; les estimations sont explicitement signalées ; les manques sont notés « à préciser ».
 - **C-4 Secrets** : le jeton de ronde (assistant planifié) ne figure jamais dans le dépôt ; la clé dédiée aux agents voyage par le chat et ne vit que dans le prompt déployé (le prompt stocké ne porte que le marqueur ; aucun dépôt ne la conserve) ; les deux jetons ne doivent jamais être confondus.
 - **C-5 Périmètres d'écriture** : la ronde ne modifie que `modules/notions/` et `modules/pollinations/` ; Fabel ne modifie que `skills-base/modules/captures/` du dépôt des entrées brutes.
 
 ## Critères de réussite
 
-- **CR-1** Tout study nouveau ou modifié (version/as-of/contenu) produit une ou plusieurs notions à la prochaine exécution de la ronde (horaires).
+- **CR-1** Toute capture nouvelle produit ou enrichit une ou plusieurs notions à la prochaine exécution de la chaîne planifiée.
 - **CR-2** Toute notion nouvelle ou modifiée produit son fichier pollinations dans la même exécution de la ronde.
-- **CR-3** La re-étude est automatiquement déclenchée par l'incrément version/as-of d'un study complété en inter-sessions.
+- **CR-3** La re-étude est automatiquement déclenchée par une capture complétant, en inter-sessions, un besoin déjà consigné.
 - **CR-4** Fabel trouve ses modules via `modules/_index` (canal brut, sans clé) et consigne ses captures dans `skills-base/modules/captures/` du dépôt des entrées brutes, par commandes littérales.
 - **CR-5** Chaque exigence du standard dispose, dans `modules/pollinations/`, d'une couverture Pollinations et d'un budget à trois niveaux.
 

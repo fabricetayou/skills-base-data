@@ -31,7 +31,7 @@ platforms:
         ronde, Fabel, livre illustré) et le budget à trois niveaux de
         qualité (meilleure, moyenne, basse).
       path: modules/pollinations/tandard.md
-      chain: modules/studies/tandard.md -> modules/notions/tandard.md
+      chain: modules/notions/tandard.md
       updated: '2026-11-05'
       status: active
       tag: le cahier des charges du système, traduit en couverture Pollinations et en budgets

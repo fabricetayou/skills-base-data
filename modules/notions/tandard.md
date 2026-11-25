@@ -2,7 +2,8 @@
 source: modules/studies/tandard.md
 version-source: 1
 as-of-source: 2026-11-05
-mis-à-jour: 2026-11-05
+mis-à-jour: 2026-11-25
+révision: 2026-11-25 — le régime captures remplace l'écriture directe des studies (décision FT)
 ---
 
 # Standard des besoins à mettre en œuvre — cahier des charges
@@ -10,6 +11,8 @@ mis-à-jour: 2026-11-05
 ## Objet et contexte
 
 Ce cahier des charges est issu du study `modules/studies/tandard.md` (v1, as-of 2026-11-05), qui constitue le **standard de référence** du projet : l'ensemble des besoins et règles à mettre en œuvre pour le système de base de connaissances modulaire hébergé dans le dépôt GitHub public `fabricetayou/skills-base-data` (branche `main`). Le système articule trois acteurs : une base de connaissances modulaire, des agents applicatifs en session utilisateur, et un agent de ronde planifié qui fait avancer la chaîne de connaissances. Toute évolution du système doit rester cohérente avec ce standard ; tout écart constaté est une lacune à combler.
+
+**Révision du 2026-11-25 (décision FT).** L'écriture directe des studies par les agents applicatifs cède la place au **régime captures** : un besoin non couvert se consigne en capture — un extrait privé de la conversation, un fichier par extrait — dans le dépôt privé des entrées brutes ; la capture ne bouge plus, la fusion relève du processing. Le dépôt de connaissances devient strictement lecture seule pour les agents applicatifs. La chaîne `studies → notions → pollinations` demeure celle de la ronde (tenue une fois, actuellement en pause) ; le pipeline des captures (`captures → processing → models → compiled`) en est la relève annoncée. Clauses révisées : EF-2.3, EF-2.4, EF-2.5, EF-4.3, EF-4.4, EF-5.2, C-4, C-5, CR-4.
 
 ## Exigences fonctionnelles
 
@@ -26,9 +29,9 @@ Ce cahier des charges est issu du study `modules/studies/tandard.md` (v1, as-of 
 
 - **EF-2.1** L'agent dispose d'un catalogue de `modules` pour trouver rapidement les modules adéquats : il recherche ceux qui conviennent au besoin de l'utilisateur.
 - **EF-2.2** Module trouvé : il réunit les informations nécessaires — titre, taille (physique ou en nombre de caractères), style, public, contraintes — puis propose un montant, ou plusieurs au choix, selon les niveaux de qualité du module.
-- **EF-2.3** Module introuvable : il informe l'utilisateur qu'il apprend encore, fait de son mieux pour répondre au besoin avec le module standard, et rédige simultanément, scrupuleusement, un fichier study dans `modules/studies/` avec toutes les explications de l'utilisateur récupérées subtilement.
-- **EF-2.4** Chaque study porte un frontmatter : la source de la nouvelle étude à faire (la plateforme — ex. Pollinations — et l'application qui tourne), la version, la date as-of.
-- **EF-2.5** Complément inter-sessions : lorsque de nouvelles informations d'un autre utilisateur complètent un study existant, l'agent ajuste le fichier, incrémente la version et met à jour la date as-of.
+- **EF-2.3** Module introuvable : il informe l'utilisateur qu'il apprend encore, fait de son mieux pour répondre au besoin avec le module standard, et consigne simultanément, scrupuleusement, une **capture** dans le dépôt privé des entrées brutes : un extrait de la conversation portant le besoin tel qu'exprimé, le contexte, les contraintes, le livrable attendu et ce qui reste à préciser — les explications de l'utilisateur y sont recueillies subtilement, au moment de la qualification et au repli, car la conversation ne se rejoue pas et la capture doit se tenir seule.
+- **EF-2.4** Chaque capture porte un frontmatter : la source (la plateforme — ex. Pollinations — et l'application qui tourne, si connue), la date. Elle ne se versionne pas : créée, elle ne bouge plus.
+- **EF-2.5** Complément inter-sessions : lorsqu'une conversation ultérieure complète un besoin déjà consigné, elle écrit sa propre capture — les captures ne bougent, ne fusionnent ni ne se mettent à jour ; la fusion d'extraits complémentaires relève du processing.
 
 ### EF-3 — Agent de ronde (assistant expert planifié)
 
@@ -42,33 +45,33 @@ Ce cahier des charges est issu du study `modules/studies/tandard.md` (v1, as-of 
 
 - **EF-4.1** Identité : id `fabel`, Full name Fabel, hébergé sur Pollinations.
 - **EF-4.2** Sa description publique et son prompt système sont versionnés dans `agents/`.
-- **EF-4.3** Il lit le catalogue (`modules/_index`) et consulte ses modules dans `modules/pollinations/` ; l'accès au dépôt passe par l'API GitHub avec des commandes littérales (jeton intégré, Pollinations ne permettant pas de masquer les secrets).
-- **EF-4.4** Son écriture dans le dépôt est restreinte à `modules/studies/`.
+- **EF-4.3** Il lit le catalogue (`modules/_index`) et consulte ses modules dans `modules/pollinations/` par le canal brut du dépôt public — la lecture ne requiert aucune clé. L'écriture des captures passe par l'API GitHub du dépôt des entrées brutes, en commandes littérales ; Pollinations ne permettant pas de masquer les secrets, la clé dédiée aux agents ne vit que dans le prompt déployé — le prompt stocké porte le marqueur, la valeur voyage par le chat.
+- **EF-4.4** Son écriture est restreinte aux captures du dépôt des entrées brutes (`skills-base/modules/captures/`, un fichier par extrait) ; le dépôt de connaissances lui est strictement lecture seule.
 
 ### EF-5 — Cas d'usage de référence (livre avec illustrations)
 
 - **EF-5.1** Utilisateur : « J'ai besoin d'un livre avec illustrations. » Module trouvé : l'agent demande quel titre, quelle taille (physique ou en nombre de caractères) ; les informations réunies, il propose un montant (ou plusieurs au choix).
-- **EF-5.2** Module introuvable : « Je vais créer ce livre pour vous. Sachez cependant que je suis toujours en train d'évoluer à force d'apprendre. » — et l'agent crée le fichier study dans le dépôt avec toutes les explications récupérées subtilement.
+- **EF-5.2** Module introuvable : « Je vais créer ce livre pour vous. Sachez cependant que je suis toujours en train d'évoluer à force d'apprendre. » — et l'agent consigne la capture du besoin dans le dépôt des entrées brutes, avec toutes les explications récupérées subtilement.
 
 ## Contraintes
 
 - **C-1 Langues** : les artifacts du dépôt sont en français ; un agent applicatif comme Fabel répond dans la langue de l'utilisateur ; le prompt système de Fabel est en anglais.
 - **C-2 Nommage** : kebab-case ; même nom de base tout au long de la chaîne (study → notion → pollinations) ; suffixe distinctif en cas de collision ; sous-dossiers aplatis.
 - **C-3 Intégrité** : aucune invention de faits ni de prix ; les estimations sont explicitement signalées ; les manques sont notés « à préciser ».
-- **C-4 Secrets** : le jeton de ronde (assistant planifié) ne figure jamais dans le dépôt ; le jeton Fabel est intégré au prompt système (contrainte de la plateforme Pollinations) ; les deux jetons ne doivent jamais être confondus.
-- **C-5 Périmètres d'écriture** : la ronde ne modifie que `modules/notions/` et `modules/pollinations/` ; Fabel ne modifie que `modules/studies/`.
+- **C-4 Secrets** : le jeton de ronde (assistant planifié) ne figure jamais dans le dépôt ; la clé dédiée aux agents voyage par le chat et ne vit que dans le prompt déployé (le prompt stocké ne porte que le marqueur ; aucun dépôt ne la conserve) ; les deux jetons ne doivent jamais être confondus.
+- **C-5 Périmètres d'écriture** : la ronde ne modifie que `modules/notions/` et `modules/pollinations/` ; Fabel ne modifie que `skills-base/modules/captures/` du dépôt des entrées brutes.
 
 ## Critères de réussite
 
 - **CR-1** Tout study nouveau ou modifié (version/as-of/contenu) produit une ou plusieurs notions à la prochaine exécution de la ronde (horaires).
 - **CR-2** Toute notion nouvelle ou modifiée produit son fichier pollinations dans la même exécution de la ronde.
 - **CR-3** La re-étude est automatiquement déclenchée par l'incrément version/as-of d'un study complété en inter-sessions.
-- **CR-4** Fabel trouve ses modules via `modules/_index` et consigne ses studies dans `modules/studies/` par commandes littérales.
+- **CR-4** Fabel trouve ses modules via `modules/_index` (canal brut, sans clé) et consigne ses captures dans `skills-base/modules/captures/` du dépôt des entrées brutes, par commandes littérales.
 - **CR-5** Chaque exigence du standard dispose, dans `modules/pollinations/`, d'une couverture Pollinations et d'un budget à trois niveaux.
 
 ## Informations restant à préciser
 
-- Le contenu initial du catalogue `modules/_index` (à créer ; le dépôt ne contient pas encore de module).
+- Le contenu du catalogue `modules/_index` — né le 2026-11-25, il liste le module `tandard` ; il s'enrichira à mesure des modules.
 - La grille de montants que les modules devront proposer aux utilisateurs (à définir module par module, en s'appuyant sur les frais réels de Pollinations).
-- Les noms exacts des « applications qui tournent » côté utilisateur, à reporter dans le frontmatter `source` des studies.
+- Les noms exacts des « applications qui tournent » côté utilisateur, à reporter dans le frontmatter `source` des captures.
 - Le ou les Computer-MCP retenus (plusieurs produits existent ; le choix précis reste à arrêter côté Pollinations).

@@ -12,7 +12,7 @@ révision: 2026-11-25 — le régime captures remplace l'écriture directe des s
 
 Ce cahier des charges est le **standard de référence** du projet — né du study tandard (v1, as-of 2026-11-05 ; le dossier studies est abandonné, l'original vit à l'histoire git du dépôt) : l'ensemble des besoins et règles à mettre en œuvre pour le système de base de connaissances modulaire hébergé dans le dépôt GitHub public `fabricetayou/skills-base-data` (branche `main`). Le système articule trois acteurs : une base de connaissances modulaire, des agents applicatifs en session utilisateur, et un agent de ronde planifié qui fait avancer la chaîne de connaissances. Toute évolution du système doit rester cohérente avec ce standard ; tout écart constaté est une lacune à combler.
 
-**Révision du 2026-11-25 (décisions FT).** L'écriture directe des studies par les agents applicatifs cède la place au **régime captures** : un besoin non couvert se consigne en capture — un extrait privé de la conversation, un fichier par extrait — dans le dépôt privé des entrées brutes ; la capture ne bouge plus, la fusion relève du processing. Le dépôt de connaissances devient strictement lecture seule pour les agents applicatifs. La première chaîne (`studies → notions → pollinations`, tenue une fois par la ronde — en pause) s'achève : le dossier `modules/studies/` est abandonné, les besoins bruts vivent en captures, et le pipeline (`captures → processing → models → compiled`) en est la relève. Clauses révisées : EF-1.3, EF-2.3, EF-2.4, EF-2.5, EF-3.1, EF-3.3, EF-3.4, C-2, C-4, C-5, CR-1, CR-3, CR-4.
+**Révision du 2026-11-25 (décisions FT).** L'écriture directe des studies par les agents applicatifs cède la place au **régime captures** : un besoin non couvert se consigne en capture — un extrait privé de la conversation, un fichier par extrait — dans le dépôt privé des entrées brutes ; la capture ne bouge plus, la fusion relève du processing. Le dépôt de connaissances devient strictement lecture seule pour les agents applicatifs. La première chaîne (`studies → notions → pollinations`, tenue une fois par la ronde — en pause) s'achève : le dossier `modules/studies/` est abandonné, les besoins bruts vivent en captures, et le pipeline (`captures → processing → models → compiled`) en est la relève. À la structuration Kortex du pilote (2026-11-25), le WIKI du POC est absorbé par le suivi du pilote — la documentation de référence vit ici et au catalogue. Clauses révisées : EF-1.3, EF-1.5, EF-1.6, EF-2.3, EF-2.4, EF-2.5, EF-3.1, EF-3.3, EF-3.4, EF-4.2, EF-4.3, EF-4.4, EF-5.2, C-2, C-4, C-5, CR-1, CR-3, CR-4.
 
 ## Exigences fonctionnelles
 
@@ -22,8 +22,8 @@ Ce cahier des charges est le **standard de référence** du projet — né du st
 - **EF-1.2** Un catalogue `modules/_index` (extensions acceptées dans l'ordre : `.md`, `.yaml`, `.yml`, `.json`) est le point d'entrée unique répertoriant les modules disponibles.
 - **EF-1.3** La chaîne de connaissances publiée est matérialisée par deux dossiers : `modules/notions/` (cahiers des charges) → `modules/<plateforme>/` (ex. `modules/pollinations/` — implémentation et budgets). Les besoins bruts y entrent par les captures du dépôt privé des entrées brutes.
 - **EF-1.4** Le système est multi-plateformes : un agent tournant sur une plateforme P consulte `modules/<plateforme>/` (ex. Pollinations → `modules/pollinations/`).
-- **EF-1.5** Les agents ont une fiche dans `agents/` : description publique et prompt système.
-- **EF-1.6** La documentation de référence vit dans `WIKI.md` à la racine, référencé par `README.md`.
+- **EF-1.5** Les agents ont une fiche dans `agents/` du pilote (le dépôt privé du projet moteur) : description publique et prompt système.
+- **EF-1.6** La documentation de référence vit dans le présent standard et le catalogue `modules/_index` ; le `README.md` du dépôt y renvoie (le WIKI du POC fut absorbé par le suivi du pilote à la structuration Kortex).
 
 ### EF-2 — Agent applicatif (en session utilisateur)
 
@@ -44,7 +44,7 @@ Ce cahier des charges est le **standard de référence** du projet — né du st
 ### EF-4 — Agent Fabel (plateforme Pollinations)
 
 - **EF-4.1** Identité : id `fabel`, Full name Fabel, hébergé sur Pollinations.
-- **EF-4.2** Sa description publique et son prompt système sont versionnés dans `agents/`.
+- **EF-4.2** Sa description publique et son prompt système sont versionnés dans `agents/` du pilote (nomenclature Kortex : `system/prompt.md`, `description.md`).
 - **EF-4.3** Il lit le catalogue (`modules/_index`) et consulte ses modules dans `modules/pollinations/` par le canal brut du dépôt public — la lecture ne requiert aucune clé. L'écriture des captures passe par l'API GitHub du dépôt des entrées brutes, en commandes littérales ; Pollinations ne permettant pas de masquer les secrets, la clé dédiée aux agents ne vit que dans le prompt déployé — le prompt stocké porte le marqueur, la valeur voyage par le chat.
 - **EF-4.4** Son écriture est restreinte aux captures du dépôt des entrées brutes (`skills-base/modules/captures/`, un fichier par extrait) ; le dépôt de connaissances lui est strictement lecture seule.
 

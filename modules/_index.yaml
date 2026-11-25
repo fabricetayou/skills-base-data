@@ -1,0 +1,37 @@
+# modules — index du catalogue (à lire en premier ; puis les modules de la
+# plateforme, par chemin direct). Les agents essaient les extensions dans
+# l'ordre : _index.md, _index.yaml, _index.yml, _index.json.
+# Les clés sont anglaises (convention machine) ; la prose est française (la maison).
+catalog: modules
+repo: fabricetayou/skills-base-data
+purpose: >
+  Un module par besoin couvert : les capacités mobilisées, les
+  fonctionnalités de la plateforme en jeu, les budgets par niveau de
+  qualité. L'agent d'une plateforme consulte modules/<plateforme>/ ;
+  le présent index est le point d'entrée unique — chaque plateforme y
+  retrouve ses modules, les autres dossiers ne sont pas son affaire.
+generated: '2026-11-25'
+count: 1
+schema:
+  slug: identifiant du module (== nom de base du fichier, sans extension)
+  name: titre complet du module
+  covers: besoins couverts, en une phrase
+  path: chemin du fichier plateforme (modules/<plateforme>/<slug>.md)
+  chain: chaîne de connaissances qui a produit le module
+  updated: date de dernière mise à jour du fichier plateforme
+  status: active | retired
+  tag: résumé mémorable, une ligne
+platforms:
+  pollinations:
+    - slug: tandard
+      name: Standard des besoins — couverture Pollinations et budget
+      covers: >
+        Le standard de référence du système : la couverture Pollinations
+        des exigences EF-1 à EF-5 (base modulaire, agents applicatifs,
+        ronde, Fabel, livre illustré) et le budget à trois niveaux de
+        qualité (meilleure, moyenne, basse).
+      path: modules/pollinations/tandard.md
+      chain: modules/studies/tandard.md -> modules/notions/tandard.md
+      updated: '2026-11-05'
+      status: active
+      tag: le cahier des charges du système, traduit en couverture Pollinations et en budgets
